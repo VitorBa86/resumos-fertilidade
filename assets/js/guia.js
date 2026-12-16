@@ -1,6 +1,7 @@
 'use strict'
 const $ = (id) => document.getElementById(id)
 const temas = Object.keys(guia)
+const destaques = ['organica', 'fosforo', 'nitrogenio']
 const modos = {
   resumo: ['livro', 'Resumo completo', 'Resumo'],
   prova: ['prova', 'Como cai na prova', 'Na prova'],
@@ -45,16 +46,27 @@ const indiceBusca = temas.flatMap((t) =>
       texto(s.texto.replaceAll('>', '> ')),
       ...s.exemplo,
       ...s.erros.flat(),
-      ...aula.casos.filter((c) => c[0] === s.id).flatMap((c) => c.slice(1)),
     ]
     return { t, s, i, termos: normal(pedacos.join(' ')) }
   }),
 )
+const indiceQuestoes = temas.flatMap((t) =>
+  guia[t].casos.map(([, pergunta, resposta, fonte], i) => ({
+    t,
+    i,
+    pergunta,
+    fonte,
+    termos: normal([guia[t].nome, pergunta, resposta, fonte].join(' ')),
+  })),
+)
 function salvoBtn(s) {
   return `<button class="guardar" data-guarda="${s.id}">${icon('salvo')}</button>`
 }
+function contarLidos(t) {
+  return guia[t].secoes.filter((s) => dados.lidos.includes(t + '/' + s.id)).length
+}
 function atualizar() {
-  const lidos = cap.secoes.filter((s) => dados.lidos.includes(tema + '/' + s.id)).length
+  const lidos = contarLidos(tema)
   document.querySelectorAll('[data-guarda]').forEach((b) => {
     const tem = dados.salvos.includes(tema + '/' + b.dataset.guarda)
     b.setAttribute('aria-pressed', tem)
@@ -90,6 +102,21 @@ function alternar(tipo, id) {
   }
   if (tipo === 'salvos') aviso(pos === -1 ? 'Tópico salvo' : 'Tópico removido dos salvos')
 }
+function botaoCatalogo() {
+  return `<button data-catalogo aria-haspopup="dialog" aria-controls="janela" aria-label="Todos os assuntos">${icon('lista')}<span><span>Todos os </span>assuntos</span></button>`
+}
+function catalogo() {
+  const itens = temas.map((t) => {
+    const aula = guia[t]
+    return `<a href="#${t}" ${t === tema ? 'aria-current="page"' : ''}>
+      <img src="assets/img/${t}.webp" width="72" height="54" alt="">
+      <span><small>Aula ${aula.aula} · ${contarLidos(t)}/${aula.secoes.length} lidos</small>${aula.nome}</span></a>`
+  })
+  abrir(
+    'Todos os assuntos',
+    '<nav class="catalogo" aria-label="Capítulos por aula">' + itens.join('') + '</nav>',
+  )
+}
 function indiceHTML() {
   const destino = modo === 'prova' ? 'resumo' : modo
   return `<h2>${icon('lista')} Neste resumo</h2><nav aria-label="Tópicos de ${cap.nome}">${cap.secoes
@@ -97,7 +124,7 @@ function indiceHTML() {
       (s, i) =>
         `<a href="#${tema}/${destino}/${s.id}" data-indice="${s.id}"><span>${pad(i + 1)}</span>${s.nav}${icon('ok')}</a>`,
     )
-    .join('')}</nav><div class="progresso"></div>`
+    .join('')}</nav><div class="progresso"></div>${botaoCatalogo()}`
 }
 function titulo(s, i) {
   return `<div class="tit"><span class="numero">${pad(i + 1)}</span><h2>${s.titulo}</h2>${salvoBtn(s)}</div>`
@@ -109,7 +136,8 @@ function armadilha([frase, resposta]) {
   return `<div class="armadilha"><p><span>${icon('x')} Frase errada</span> “${frase}”</p><p><span>${icon('ok')} Correção</span> ${resposta}</p></div>`
 }
 function fimTopico(s) {
-  return `<div class="fim"><small>Aula ${cap.aula} · PDF, pp. ${s.paginas}</small><button data-lido="${s.id}"></button></div>`
+  const fonte = cap.aula === '03' ? s.paginas : `Aula ${cap.aula} · PDF, pp. ${s.paginas}`
+  return `<div class="fim"><small>${fonte}</small><button data-lido="${s.id}"></button></div>`
 }
 function completo(s, i) {
   return `<section id="${s.id}">${titulo(s, i)}${s.texto}
@@ -124,14 +152,13 @@ function compacto(s, i) {
     ${ver(s)}</section>`
 }
 function prova() {
-  const numero = { organica: 'VI', nitrogenio: 'VII', fosforo: 'VIII' }[tema] || cap.aula
   return `<div class="intro"><h2>Como cai na prova</h2><p>${cap.foco}</p>
-    <p>As ${cap.casos.length} questões abaixo retomam a Lista Completa, seção ${numero}, na ordem original. Tente explicar o motivo em voz alta antes de abrir cada resposta.</p>
+    <p>Treine com ${cap.casos.length} questões comentadas. Tente responder em voz alta antes de abrir cada explicação.</p>
     <button id="expandir">Mostrar todas as respostas</button></div>
     ${cap.casos
-      .map(([id, q, r], i) => {
+      .map(([id, q, r, fonte], i) => {
         const s = cap.secoes.find((s) => s.id === id)
-        return `<details><summary><span class="numero">${pad(i + 1)}</span>${q}${icon('baixo')}</summary>
+        return `<details id="questao-${i + 1}"><summary><span class="numero">${pad(i + 1)}</span><span><small class="origem">${fonte}</small>${q}</span>${icon('baixo')}</summary>
         <div class="resposta"><span class="rotulo">Resposta comentada</span><p>${r}</p>${ver(s)}</div></details>`
       })
       .join('')}`
@@ -142,6 +169,7 @@ function mostrar(t, m) {
   cap = guia[t]
   document.title = cap.nome + ' · ' + modos[m][1] + ' | Raiz'
   document.body.dataset.tema = t
+  document.body.classList.toggle('ampliado', !destaques.includes(t))
   const palavras = cap.secoes
     .map((s) => texto(s.texto) + ' ' + s.exemplo.join(' ') + ' ' + s.erros.flat().join(' '))
     .join(' ')
@@ -149,12 +177,14 @@ function mostrar(t, m) {
     .split(/\s+/).length
   const minutos = Math.ceil(palavras / 190)
   const n = cap.secoes.reduce((acc, s) => acc + s.erros.length, 0)
-  $('assuntos').innerHTML = temas
-    .map(
-      (k) =>
-        `<a href="#${k}" ${k === t ? 'aria-current="page"' : ''}>${icon(guia[k].icone)}${guia[k].nome}</a>`,
-    )
-    .join('')
+  $('assuntos').innerHTML =
+    botaoCatalogo() +
+    destaques
+      .map(
+        (k) =>
+          `<a href="#${k}" ${k === t ? 'aria-current="page"' : ''}>${icon(guia[k].icone)}${guia[k].nome}</a>`,
+      )
+      .join('')
   $('capa').innerHTML = `<div class="cabTexto">
     <div class="rotulo"><i></i> Fertilidade do solo <span> / </span> Aula ${cap.aula}</div>
     <h1>${cap.nome}</h1><p>${cap.descricao}</p>
@@ -176,7 +206,7 @@ function mostrar(t, m) {
         : ''
   $('leitura').innerHTML =
     (m === 'prova' ? prova() : intro + cap.secoes.map(m === 'resumo' ? completo : compacto).join('')) +
-    `<div class="passar"><a href="#${t}">${icon('subir')} Voltar ao início</a><a href="#${proximo}">Próximo assunto · ${guia[proximo].nome} ${icon('proximo')}</a></div>`
+    `<div class="passar"><a href="#${t}">${icon('subir')} Voltar ao início</a><a href="#${proximo}${m === 'resumo' ? '' : '/' + m}">Próximo assunto · ${guia[proximo].nome} ${icon('proximo')}</a></div>`
   quadros = [...document.querySelectorAll('#leitura section')]
   ativo = null
   atualizar()
@@ -195,11 +225,15 @@ function destacar() {
 function rota() {
   if ($('janela').open) $('janela').close()
   const [slug, tab, id] = location.hash.slice(1).split('/')
-  const t = temas.includes(slug) ? slug : temas[0],
+  const t = temas.includes(slug) ? slug : 'organica',
     m = Object.hasOwn(modos, tab) ? tab : 'resumo'
+  const trocouAssunto = tema && t !== tema
   if (t !== tema || m !== modo) mostrar(t, m)
-  if (id && cap.secoes.some((s) => s.id === id) && $(id)) $(id).scrollIntoView()
-  else if (tab) document.querySelector('.corpo').scrollIntoView()
+  if (id && m === 'prova' && $(id)?.matches('#leitura details')) {
+    $(id).open = true
+    $(id).scrollIntoView()
+  } else if (id && cap.secoes.some((s) => s.id === id) && $(id)) $(id).scrollIntoView()
+  else if (tab && !trocouAssunto) document.querySelector('.corpo').scrollIntoView()
   else window.scrollTo(0, 0)
   destacar()
 }
@@ -212,8 +246,11 @@ function abrir(titulo, conteudo) {
 function resultados(lista, vazio) {
   return lista.length
     ? lista
-        .map(
-          ({ t, s, i }) => `<a class="resultado" href="#${t}/resumo/${s.id}">
+        .map(({ t, s, i, pergunta, fonte }) =>
+          pergunta
+            ? `<a class="resultado" href="#${t}/prova/questao-${i + 1}">
+    <small>${guia[t].nome} · Questão ${pad(i + 1)}</small><b>${pergunta}</b><span>${fonte}</span></a>`
+            : `<a class="resultado" href="#${t}/resumo/${s.id}">
     <small>${guia[t].nome} · ${pad(i + 1)}</small><b>${s.titulo}</b><span>${s.chave}</span></a>`,
         )
         .join('')
@@ -230,11 +267,13 @@ function buscar() {
   input.oninput = () => {
     const q = normal(input.value)
     const pontuar = (x) =>
-      4 * Number(normal(x.s.nav).includes(q)) +
+      5 * Number(normal(guia[x.t].nome) === q) +
+      4 * Number(normal(x.pergunta || x.s.nav).includes(q)) +
       2 * Number(x.termos.includes(q)) +
-      Number(normal(x.s.chave).includes(q))
+      Number(normal(x.s?.chave || '').includes(q))
     const itens = q
       ? indiceBusca
+          .concat(indiceQuestoes)
           .filter((x) =>
             q
               .split(' ')
@@ -283,19 +322,21 @@ $('salvos').onclick = () => {
     ),
   )
 }
-$('fontes').onclick = () => {
+$('abrirFontes').onclick = () => {
   abrir(
     'Fontes e critérios',
     `<div class="fontes"><h3>Capítulos da disciplina</h3>
   ${temas.map((k) => `<p><b>${guia[k].aula} · ${guia[k].nome}</b><br>${guia[k].autor}</p>`).join('')}
-  <p>As referências seguem a página do arquivo PDF, contando a primeira como 1. Os resumos também usam a Aula 04 para transporte de nutrientes e as questões sobre elementos essenciais para os sintomas nas plantas.</p>
-  <h3>Como as questões foram tratadas</h3><p>“Como cai na prova” traz as questões da Lista Completa (VI, VII e VIII) em paráfrase, com respostas de estudo. As pegadinhas combinam temas da Lista 3, da Final com correções e da Avaliação Final de 2023 com frases criadas para revisão.</p>
+  <p>As páginas indicadas contam a primeira página de cada PDF como 1. A aula 05 foi dividida em calagem e gessagem.</p>
+  <p>O arquivo da aula 03 não está na pasta. O capítulo de elementos essenciais segue a seção III da Lista Completa e as demais aulas, com apoio de <a href="https://ask.ifas.ufl.edu/publication/AG462/pdf" target="_blank" rel="noopener noreferrer">Plant Essential Nutrients and Their Role (UF/IFAS)</a>. A consulta ao link externo exige internet.</p>
+  <h3>Como as questões foram tratadas</h3><p>“Como cai na prova” identifica a origem de cada pergunta. As seções I a XIII são da Lista Completa. Os enunciados foram resumidos e alguns itens foram divididos em partes para estudar o raciocínio. As pegadinhas combinam temas da Lista 3, da Final com correções e da Avaliação Final de 2023 com frases criadas para revisão.</p>
   <p>As explicações não são um gabarito oficial. Na Final, questão 6, tanto a incorporação de N e P quanto a relação E₄/E₆ menor dos ácidos húmicos têm apoio no capítulo. A questão 8 está incompleta no PDF. Por isso o guia discute conceitos e evita atribuir uma letra a esses itens.</p>
-  <p>Os cálculos sem indicação de quadro são didáticos. As doses de campo dependem da cultura, da análise e da recomendação local.</p></div>`,
+  <p>Confira a unidade de K da tabela de solos A e B antes de calcular sua participação na CTC. No laudo do quiabo, a meta de saturação por bases é hipotética. Os cálculos sem indicação de quadro são didáticos. As doses de campo dependem da cultura, da análise e da recomendação local.</p></div>`,
   )
 }
 $('imprimir').innerHTML = icon('imprimir') + ' Imprimir ou salvar PDF'
 $('imprimir').onclick = () => window.print()
+$('leitura').addEventListener('input', (e) => atualizarFigura(e.target))
 $('janela').addEventListener('click', (e) => {
   if (e.target === $('janela')) {
     const r = e.target.getBoundingClientRect()
@@ -305,6 +346,13 @@ $('janela').addEventListener('click', (e) => {
 })
 document.addEventListener('click', (e) => {
   const botao = e.target.closest('button')
+  if (e.target.closest('.skip')) {
+    e.preventDefault()
+    $('leitura').focus()
+    document.querySelector('.corpo').scrollIntoView()
+    return
+  }
+  if (botao?.hasAttribute('data-catalogo')) catalogo()
   if (botao?.dataset.guarda) alternar('salvos', botao.dataset.guarda)
   if (botao?.dataset.lido) alternar('lidos', botao.dataset.lido)
   if (botao?.id === 'expandir') {

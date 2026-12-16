@@ -326,31 +326,37 @@ guia.nitrogenio = {
       'ureia',
       'Por que ureia e sulfato se equivalem numa fazenda, mas a ureia rende menos em outra?',
       'Compare doses iguais de N. Com incorporação rápida, ambas podem suprir a cultura. Na superfície úmida e quente, sobretudo sobre palha, a hidrólise eleva o pH local e aumenta a perda de NH₃. Verifique também se faltava S, que o sulfato fornece.',
+      'Lista VII · 1',
     ],
     [
       'fontes',
       'Por que o amônio acidifica? E como manejar a ureia?',
       'A nitrificação gera dois H⁺ por NH₄⁺ oxidado. A ureia é amídica e sua hidrólise consome H⁺ antes da nitrificação. Por isso acidifica menos por kg de N que o sulfato. Incorporação ou água suficiente logo após a aplicação reduz a volatilização.',
+      'Lista VII · 2 e Recomendação 2015.2, item 3 e Final 2015.1, item 4',
     ],
     [
       'arroz',
       'O arroz irrigado não respondeu ao KNO₃. Como explicar e ajustar?',
       'A inundação reduz O₂. O NO₃⁻ pode ser desnitrificado antes de chegar à raiz. Prefira, nesse cenário, fonte amoniacal ou ureia incorporada com manejo adequado da água. Mencione o risco de volatilização na superfície.',
+      'Lista VII · 3',
     ],
     [
       'manejo',
       'Como avaliar a disponibilidade de nitrogênio?',
       'Meça N mineral no momento e na camada adequados, mas combine a medida com histórico, MOS, cultura anterior e potencial de mineralização. Use diagnóstico foliar ou de clorofila no estádio correto. Justifique por que uma medida isolada perde validade.',
+      'Lista VII · 4',
     ],
     [
       'manejo',
       'Como planejar a adubação nitrogenada?',
       'Relacione exigência e rendimento esperado com a oferta do solo e dos resíduos. Escolha a fonte e posicione o adubo para reduzir perdas. Sincronize as doses com a absorção e considere parcelar onde há alto risco de lixiviação.',
+      'Lista VII · 5',
     ],
     [
       'arroz',
       'Qual é a explicação química para as rodelas de limão em mictórios?',
       'A hidrólise da ureia pode produzir amônia volátil e odor. O ácido fornece H⁺, favorece NH₄⁺ e reduz a fração de NH₃. O conceito central é o equilíbrio ácido-base.',
+      'Lista VII · 6',
     ],
   ],
 }

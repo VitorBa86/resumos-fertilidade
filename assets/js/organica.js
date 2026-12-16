@@ -317,31 +317,43 @@ guia.organica = {
       'cn',
       'Por que o milho após pastagem pode amarelar mesmo com NPK?',
       'A gramínea deixou muito carbono em relação ao N. Ao usar esse carbono, microrganismos incorporaram N mineral à biomassa. A imobilização temporária competiu com o milho durante o crescimento inicial. Mencione o momento da demanda e a possibilidade de remineralização.',
+      'Lista VI · 1 e 2ª prova, p. 12, item 1',
     ],
     [
       'acidos',
       'O que se conclui do Quadro 7 do Argissolo Amarelo?',
       'Compare a mesma camada. Na superfície, E₄/E₆ vale 4,4 para AH e 7,8 para AF. Junto com H/C e O/C menores, isso sugere AH mais aromático e condensado e AF mais rico em funções oxigenadas. Em profundidade, O/C aumenta. Evite forçar uma ordem fixa para N.',
+      'Lista VI · 2',
     ],
     [
       'acidos',
       'Como comparar ácido fúlvico e ácido húmico?',
       'Os dois saem com a base. Ao acidificar, o AH precipita, enquanto o AF fica dissolvido. Na comparação da aula, o AF é mais claro, menor e mais oxigenado. O AH é mais escuro, mais rico em C e apresenta E₄/E₆ menor.',
+      'Lista VI · 3 e Final 2015.2, item 3',
     ],
     [
       'protecao',
       'Em qual solo é mais fácil aumentar a MOS?',
       'Com aportes e clima equivalentes, no argiloso. A superfície específica maior favorece associações organominerais e a formação de agregados protege o carbono. Mineralogia e manejo podem mudar o resultado.',
+      'Lista VI · 4',
     ],
     [
       'humificacao',
       'Quais são as rotas propostas para formar substâncias húmicas?',
       'Explique primeiro a degradação parcial da lignina, que deixa humina herdada. Depois descreva as duas vias de quinonas, com fenóis vindos da lignina ou sintetizados de fontes sem lignina. Por fim, cite a reação de Maillard entre açúcares e aminoácidos. As vias podem coexistir.',
+      'Lista VI · 5 e Recomendação 2015.2, item 5 e Final 2015.1, item 3',
     ],
     [
       'protecao',
       'Quais mecanismos explicam a estabilização da MOS?',
       'Recalcitrância bioquímica, como a da lignina. Proteção química ou coloidal, como a ligação a óxidos. Proteção física, como o isolamento dentro de agregados. Em cada caso, diga qual barreira dificulta a decomposição.',
+      'Lista VI · 6',
+    ],
+    [
+      'protecao',
+      'Como explicar teores relativamente altos de matéria orgânica no Cerrado, mesmo com pouca biomassa visível?',
+      'Compare a entrada de resíduos com a velocidade de decomposição. A vegetação acima do solo mostra só parte do aporte. Raízes e seus resíduos também fornecem carbono. A estação seca reduz a atividade dos decompositores. Em solos argilosos, a ligação com óxidos de Fe e Al e a proteção dentro de agregados prolongam a permanência de parte do carbono. Mesmo com aporte anual modesto, o estoque pode se manter se as perdas também forem pequenas.',
+      '2ª prova · p. 12, item 2',
     ],
   ],
 }
