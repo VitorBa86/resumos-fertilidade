@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="description" content="Resumos ilustrados de fertilidade do solo com exemplos resolvidos, revisão rápida e pegadinhas de prova.">
+  <title>Raiz · Fertilidade do solo</title>
+  <link rel="icon" href="assets/img/raiz.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/guia.css">
+  <script defer src="assets/js/base.js"></script>
+  <script defer src="assets/js/organica.js"></script>
+  <script defer src="assets/js/fosforo.js"></script>
+  <script defer src="assets/js/nitrogenio.js"></script>
+  <script defer src="assets/js/guia.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+ <defs>
+  <g id="leaf" stroke="#805a28" stroke-width="1.3" stroke-linejoin="round">
+   <path d="M47 59Q14 47 26 8q37 14 21 51" fill="currentColor"/>
+   <path d="M48 64Q43 39 28 12M41 39 43 22M44 49l7-17M38 32l-10-9M42 44 27 33" fill="none"/>
+  </g>
+  <g id="bug" fill="#9ab887" stroke="#416744" stroke-width="1.4" stroke-linecap="round">
+   <rect rx="8" x="-16" y="-8" width="32" height="16"/>
+   <path d="M-18-4l-3-1m3 9-3 1m5-13-2-3m11 1-1-4m9 4v-3m7 3 2-4m5 6 3-3m-2 19 2 3m-8-1 1 3m-8-3 1 3m-9-3v3m-8-4-1 3m32-15q10 6 13-3" fill="none"/>
+   <path d="M-10 1q3-8 7-1t7 0 6 0" fill="none"/>
+  </g>
+ </defs>
+ <symbol id="folhas" viewBox="0 0 100 72">
+  <use href="#leaf" color="#91a45a" transform="translate(-1 0) rotate(51 48 60)"/>
+  <use href="#leaf" color="#d9903e" transform="translate(0 0) rotate(-31 48 60) scale(.85)"/>
+  <use href="#leaf" color="#eab456" transform="translate(4 2) rotate(3 48 60)"/>
+  <path d="M9 58q15 3 29-1m26 2 25 1m-36 4h18" stroke="#956434" fill="none"/>
+ </symbol>
+ <symbol id="microbios" viewBox="0 0 100 72">
+  <use href="#bug" transform="translate(35 23) rotate(-32)"/>
+  <use href="#bug" transform="translate(63 45) rotate(32) scale(1.1)"/>
+  <g fill="#e1ad5a" stroke="#99662a" stroke-width="1.2"><circle cx="26" cy="52" r="6"/><circle cx="72" cy="16" r="5"/><circle cx="38" cy="60" r="2.5"/></g>
+  <path d="M14 16h3m35 45h3M68 26h2M8 39h2M89 27h2" stroke="#3c6543" stroke-width="3" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="solo" viewBox="0 0 100 72">
+  <g stroke="#41653b" stroke-linejoin="round" stroke-width="1.6">
+   <path d="M50 42q1-22 17-29" fill="none"/><path d="M53 29Q50 9 80 8 74 30 53 29Z" fill="#79a462"/><path d="M49 31Q29 33 23 16 44 12 49 31Z" fill="#abc769"/>
+   <path d="m50 37-1-6-20-13m24 11 20-17" fill="none"/>
+  </g>
+  <g stroke="#714323" stroke-width="1.4" stroke-linejoin="round">
+   <path d="M8 58q5-9 13-8 4-8 13-7 6-10 18-5 12-5 20 7 13 0 16 11Q57 63 8 58Z" fill="#b37945"/>
+   <path d="M23 54q4-8 11-3m13-6q7-5 11 2m6 6q4-7 10-2" fill="none"/>
+   <path d="M36 55h3m22-12h2m-21 6h3m34 5h1M7 62h2m10 2h2m53-1h4m12-3h2m-41-5h3" stroke-width="3" stroke-linecap="round"/>
+  </g>
+ </symbol>
+ <symbol id="gota" viewBox="0 0 100 72">
+  <path d="M50 7Q40 22 32 37a20 20 0 1 0 36 0Z" fill="#a6d6d4" stroke="#397775" stroke-width="1.7"/>
+  <path d="M42 32q-13 17 2 23" fill="none" stroke="white" stroke-width="3"/>
+ </symbol>
+ <symbol id="raiz" viewBox="0 0 100 72">
+  <path d="M50 28v35m0-29Q30 41 29 55m6-12-12 2m27-4q20 2 23 16m-7-10 15 2M50 51l-12 9m12-4 8 8" fill="none" stroke="#8d633a" stroke-width="2"/>
+  <path d="M50 30Q20 32 19 12 40 10 50 30 45 7 78 6 75 28 50 30Z" stroke="#41653b" stroke-width="1.6" fill="#8db462"/>
+ </symbol>
+</svg>
+
+  <a class="skip" href="#leitura">Pular para o conteúdo</a>
+  <header class="cabeca">
+    <div class="limite topo">
+      <a class="marca" href="#organica" aria-label="Raiz · Página inicial"><img src="assets/img/raiz.svg" alt="" width="42" height="42">Raiz</a>
+      <nav id="assuntos" aria-label="Assuntos"></nav>
+      <div class="acoes">
+        <button id="buscar" aria-label="Buscar no guia" title="Buscar no guia (Ctrl ou ⌘ + K)"></button>
+        <button id="salvos" aria-label="Tópicos salvos"></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="capa"><div id="capa" class="limite"></div></div>
+    <div class="limite pagina">
+      <aside id="indice" aria-label="Índice do assunto"></aside>
+      <div class="corpo">
+        <div id="barra">
+          <button id="menu" aria-label="Abrir índice"></button>
+          <nav id="modos" aria-label="Modo de estudo"></nav>
+        </div>
+        <article id="leitura" tabindex="-1"></article>
+      </div>
+    </div>
+  </main>
+  <footer class="limite rodape">
+    <span>Raiz <span>·</span> Fertilidade do solo</span>
+    <button id="fontes">Fontes e critérios</button>
+    <button id="imprimir">Imprimir ou salvar PDF</button>
+  </footer>
+  <dialog id="janela" aria-labelledby="tituloJanela">
+    <div class="modalCab"><h2 id="tituloJanela"></h2><button id="fechar" aria-label="Fechar"></button></div>
+    <div id="painel"></div>
+  </dialog>
+  <button id="inicio" title="Voltar ao topo" aria-label="Voltar ao topo" hidden></button>
+  <div id="aviso" role="status"></div>
+  <noscript>Ative o JavaScript para estudar os capítulos interativos.</noscript>
+</body>
+</html>
